@@ -1,0 +1,18 @@
+{
+  "name": "Mochi's World",
+  "short_name": "Mochi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8eee8",
+  "theme_color": "#f7e9e2",
+  "description": "ادرسِي واعتني بموشي",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

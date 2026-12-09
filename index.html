@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7e9e2">
+<meta name="description" content="Mochi's World — ادرسي واعتني بموشي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<title>Mochi's World</title>
+<style>
+:root{--bg:#f8eee8;--paper:#fffaf6;--pink:#e99caf;--pink2:#d77f97;--ink:#70564e;--muted:#9c8178;--line:#eedbd3;--green:#a9c5a1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#f5e6df,#fff9f3 48%,#f6e9e2);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit;border:0}.app{max-width:720px;margin:auto;padding:14px 14px 100px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 14px}.brand{display:flex;align-items:center;gap:10px}.logo{width:52px;height:52px;border-radius:18px;background:#fff;border:2px solid white;box-shadow:0 5px 18px #76564b18;display:grid;place-items:center;font-size:31px}h1{font-size:1.12rem;margin:0}.sub,.hint,.small{color:var(--muted);font-size:.82rem;line-height:1.65}.fish{background:#fffaf6;border:1px solid var(--line);padding:9px 13px;border-radius:17px;font-weight:800}
+.card{background:#fffaf6ed;border:1px solid var(--line);border-radius:22px;padding:15px;margin:11px 0;box-shadow:0 7px 22px #79584b12}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px;background:#fff;border:1px solid var(--line);border-radius:17px}.stat label{display:block;color:var(--muted);font-size:.78rem;margin-bottom:5px}.bar{height:10px;background:#f1e5df;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#e995ac,#f4c3cc);transition:width .3s}
+.hero{background:linear-gradient(140deg,#f3e2d7,#f9eee5);border-radius:23px;padding:18px;text-align:center;position:relative;overflow:hidden}.cat{font-size:100px;line-height:1.2;filter:drop-shadow(0 8px 4px #8b6a5720);cursor:pointer;user-select:none}.cat:active{transform:scale(.97)}.mood{font-weight:700;margin:5px}.desk{font-size:35px;margin-top:4px}.hero p{margin:6px 0 0;color:var(--muted);font-size:.83rem}
+.title{font-weight:800;margin:2px 0 11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.primary,.secondary,.plain{padding:13px;border-radius:15px;font-weight:800}.primary{background:linear-gradient(135deg,#eea6b8,#dc829b);color:white;box-shadow:0 4px 0 #cb758d}.secondary{background:#fce9ed;border:1px solid #f0cbd4}.plain{background:#fff;border:1px solid var(--line)}.view{display:none}.view.active{display:block}
+.timer{text-align:center;padding:22px 12px}.clock{font-size:clamp(3rem,15vw,4.8rem);font-weight:850;color:#946272;font-variant-numeric:tabular-nums}.presets{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:13px}.presets button{padding:8px 12px;border-radius:13px;background:#fce9ed;border:1px solid #f0cbd4}.presets .chosen{background:#dc829b;color:white}.controls{display:flex;gap:9px;justify-content:center}.controls button{min-width:115px}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#fffaf5ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:150px;background:none;border-radius:13px;padding:6px 2px;color:var(--muted);font-size:.75rem}.nav button b{display:block;font-size:1.25rem}.nav button.active{background:#fbe6eb;color:#a45d73;font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.foodgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fooditem{text-align:center;background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px}.emoji{font-size:35px}.fridge{background:linear-gradient(145deg,#f5dce2,#fff8f2);border:1px solid #eccbd2;border-radius:20px;padding:14px}.fridge-inner{background:#fffaf8;border:1px solid #ebc8d0;border-radius:15px;padding:14px;margin-top:10px}
+.soundrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.soundtoggle{border-radius:14px;padding:9px 12px;background:#fce9ed;border:1px solid #f0cbd4;font-weight:700}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#70564e;color:white;padding:10px 15px;border-radius:14px;display:none;z-index:8;white-space:nowrap}
+@media(min-width:580px){.app{padding-top:22px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🐱</div><div><h1>Mochi's World ♡</h1><div class="sub">رفيقة دراستك الصغيرة</div></div></div><div class="fish">🐟 <span id="fishTop">0</span></div></header>
+<main>
+<section id="home" class="view active">
+<div class="stats">
+<div class="stat"><label>🍽️ جوع موشي</label><b id="hungerTxt">100%</b><div class="bar"><div class="fill" id="hungerBar"></div></div></div>
+<div class="stat"><label>🐟 السمك الطازج</label><b id="freshTop">0</b><div class="small">مكافأة جلسات الدراسة</div></div>
+<div class="stat"><label>🧊 المجمّد</label><b id="frozenTop">0</b><div class="small">وجبات محفوظة</div></div>
+</div>
+<div class="card hero"><div class="cat" id="mochi" role="button" aria-label="المسي موشي" title="المسي موشي">🐈</div><div class="mood" id="mood">موشي سعيدة بوجودك! ♡</div><div class="desk">📚 🪑</div><p>اضغطي على موشي لتسمعي صوتها المرح</p></div>
+<div class="card"><div class="title">ماذا سنفعل اليوم؟</div><div class="grid"><button class="primary" onclick="show('study')">📚 ابدئي الدراسة</button><button class="secondary" onclick="show('food')">🐟 إطعام موشي</button><button class="secondary" onclick="show('fridge')">🧊 الثلاجة والمجمّد</button><button class="plain" onclick="playSound('purr')">🤍 اسمعي خرخرتها</button></div></div>
+<div class="card"><div class="soundrow"><div><b>🔊 أصوات موشي</b><div class="small">خرخرة، سعادة، مرح، وتذمّر لطيف</div></div><button class="soundtoggle" id="soundToggle" onclick="toggleSound()">الصوت: يعمل</button></div><p class="hint">الأصوات هنا مؤثرات إلكترونية لطيفة وليست تسجيلات حقيقية لقطط. يمكنك إيقافها في أي وقت.</p></div>
+</section>
+<section id="study" class="view">
+<div class="card timer"><div class="title">📚 موشي تدرس معك</div><div class="cat" style="font-size:65px">🐈‍⬛</div><p class="hint">تخيّليها جالسة على كرسيها أمام مكتبها، تفتح كتابها بجانبك.</p><div class="clock" id="clock">25:00</div>
+<div class="presets"><button data-min="15">15 دقيقة</button><button data-min="25" class="chosen">25 دقيقة</button><button data-min="40">40 دقيقة</button><button data-min="50">50 دقيقة</button></div>
+<div class="controls"><button class="primary" id="startBtn" onclick="toggleTimer()">ابدئي ♡</button><button class="plain" onclick="resetTimer()">إعادة</button></div><p class="small" id="timerStatus">اختاري المدة ثم ابدئي جلستك.</p></div>
+<div class="card"><b>🎁 مكافأتك</b><p class="hint">كل جلسة تكتمل تمنحك سمكة واحدة. لا توجد مكافأة عند إلغاء الجلسة.</p></div>
+</section>
+<section id="food" class="view">
+<div class="card"><div class="title">🍽️ وقت الطعام!</div><div class="row"><b>مستوى الشبع</b><b id="foodHunger">100%</b></div><div class="bar"><div class="fill" id="foodBar"></div></div><div class="cat" style="text-align:center;font-size:75px">🐱</div><p class="hint" id="foodMsg">موشي تنتظر وجبتها ♡</p><button class="primary" style="width:100%" onclick="feed()">قدّمي سمكة لموشي 🐟</button></div>
+<div class="card foodgrid"><div class="fooditem"><div class="emoji">🐟</div><b>سمك طازج</b><div id="freshFood">0</div></div><div class="fooditem"><div class="emoji">🧊🐟</div><b>سمك مجمّد</b><div id="frozenFood">0</div></div></div>
+</section>
+<section id="fridge" class="view">
+<div class="card"><div class="title">🧊 ثلاجة موشي الوردية</div><div class="fridge"><div style="text-align:center;font-size:38px">🩷</div><div class="fridge-inner"><div class="row"><b>المجمّد ❄️</b><b>🐟 <span id="frozenFridge">0</span></b></div><p class="hint">احفظي السمك هنا لتقديمه لموشي لاحقاً.</p><button class="secondary" style="width:100%" onclick="freeze()">ضعي سمكة في المجمّد</button><div style="height:9px"></div><button class="plain" style="width:100%" onclick="thaw()">أخرجي سمكة من المجمّد</button></div></div></div>
+</section>
+</main></div>
+<nav class="nav"><button class="active" data-view="home" onclick="show('home')"><b>🏡</b>الرئيسية</button><button data-view="study" onclick="show('study')"><b>📖</b>الدراسة</button><button data-view="food" onclick="show('food')"><b>🐟</b>الطعام</button><button data-view="fridge" onclick="show('fridge')"><b>🧊</b>الثلاجة</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='mochi-world-v1';
+let state={fish:0,frozen:0,hunger:100,last:Date.now(),sound:true};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let duration=25*60,remaining=duration,interval=null,running=false,audioCtx=null;
+function save(){state.last=Date.now();localStorage.setItem(KEY,JSON.stringify(state))}
+function decay(){let now=Date.now(),hours=Math.max(0,(now-(state.last||now))/3600000);state.hunger=Math.max(0,state.hunger-hours*2);state.last=now;save()}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
+function render(){let h=Math.round(state.hunger);['hungerTxt','foodHunger'].forEach(id=>document.getElementById(id).textContent=h+'%');['hungerBar','foodBar'].forEach(id=>document.getElementById(id).style.width=h+'%');['fishTop','freshTop','freshFood'].forEach(id=>document.getElementById(id).textContent=state.fish);['frozenTop','frozenFood','frozenFridge'].forEach(id=>document.getElementById(id).textContent=state.frozen);document.getElementById('mood').textContent=h<25?'موشي جائعة وتحتاج وجبة 🥺':h<55?'موشي بدأت تشعر بالجوع':'موشي سعيدة بوجودك! ♡';document.getElementById('foodMsg').textContent=h<35?'موشي تنظر إلى وعائها وتنتظر الطعام.':'موشي تبدو مرتاحة، لكنها تحب السمك!';document.getElementById('soundToggle').textContent='الصوت: '+(state.sound?'يعمل':'متوقف')}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}
+function audio(){if(!state.sound)return null;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
+function tone(ctx,freq,start,dur,type='sine',vol=.04,endFreq=null){let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,start);if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,start+dur);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+dur);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+dur+.03)}
+function playSound(kind){let c=audio();if(!c)return;let t=c.currentTime;
+if(kind==='purr'){for(let i=0;i<7;i++){let s=t+i*.18;tone(c,34,s,.14,'sawtooth',.025,47);tone(c,42,s+.09,.09,'triangle',.018,32)}}
+if(kind==='happy'){[660,784,988].forEach((f,i)=>tone(c,f,t+i*.12,.22,'sine',.045))}
+if(kind==='playful'){tone(c,520,t,.12,'sine',.04,760);tone(c,840,t+.13,.15,'triangle',.035,610);tone(c,690,t+.3,.12,'sine',.035,900)}
+if(kind==='grumpy'){tone(c,145,t,.25,'sawtooth',.025,105);tone(c,115,t+.22,.22,'triangle',.025,85)}
+}
+function toggleSound(){state.sound=!state.sound;save();render();if(state.sound)playSound('happy')}
+document.getElementById('mochi').addEventListener('click',()=>{playSound('playful');document.getElementById('mood').textContent='موشي تلعب معك! مياو ♡'});
+function feed(){if(state.fish>0){state.fish--;state.hunger=Math.min(100,state.hunger+28);save();render();playSound('purr');toast('موشي تشكرك على السمكة! 🐟')}else if(state.frozen>0){state.frozen--;state.hunger=Math.min(100,state.hunger+28);save();render();playSound('purr');toast('وجبة مجمّدة لذيذة لموشي!')}else toast('لا يوجد سمك بعد؛ أكملي جلسة دراسة أولاً ♡')}
+function freeze(){if(state.fish<1){toast('لا توجد سمكة طازجة لتجميدها');return}state.fish--;state.frozen++;save();render();playSound('happy');toast('حفظنا سمكة في المجمّد ❄️')}
+function thaw(){if(state.frozen<1){toast('المجمّد فارغ حالياً');return}state.frozen--;state.fish++;save();render();playSound('playful');toast('أخرجنا سمكة من المجمّد')}
+function displayClock(){let m=Math.floor(remaining/60),s=remaining%60;document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+document.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{if(running)return;duration=Number(b.dataset.min)*60;remaining=duration;document.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('chosen',x===b));displayClock()}));
+function toggleTimer(){if(running){clearInterval(interval);running=false;document.getElementById('startBtn').textContent='متابعة ♡';document.getElementById('timerStatus').textContent='توقفت الجلسة مؤقتاً.';return}if(remaining<=0)remaining=duration;running=true;document.getElementById('startBtn').textContent='إيقاف مؤقت';document.getElementById('timerStatus').textContent='موشي تدرس معك… استمري!';playSound('happy');interval=setInterval(()=>{remaining--;displayClock();if(remaining<=0){clearInterval(interval);running=false;state.fish++;save();render();document.getElementById('startBtn').textContent='ابدئي ♡';document.getElementById('timerStatus').textContent='أحسنتِ! حصلتِ على سمكة لموشي 🐟';playSound('happy');toast('اكتملت الجلسة! سمكة جديدة لموشي 🐟')}},1000)}
+function resetTimer(){clearInterval(interval);running=false;remaining=duration;displayClock();document.getElementById('startBtn').textContent='ابدئي ♡';document.getElementById('timerStatus').textContent='اختاري المدة ثم ابدئي جلستك.'}
+decay();render();displayClock();if(state.hunger<30)playSound('grumpy');
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
